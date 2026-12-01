@@ -719,27 +719,66 @@ html.tm .page:not(#page-resumen){display:none!important}
 @media(max-width:720px){.nav{scroll-snap-type:x proximity;mask-image:linear-gradient(90deg,#000 88%,transparent)}.nav button{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap}}
 .calc-cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}.calc-cfg label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}.calc-cfg input{background:var(--card2);border:1px solid var(--border);color:var(--text);padding:8px;border-radius:8px;font-size:14px}
 
-/* ===== v8.20: análisis automático en el gráfico (solo transform/opacity) ===== */
+/* ===== v8.26: análisis auto PRO + pantalla completa (solo transform/opacity) ===== */
 .ai-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4;display:none}
 .ai-layer.on{display:block}
 .ai-e{position:absolute;left:0;top:0;opacity:0;transition:opacity .35s;will-change:transform;transform-origin:0 0}
 .ai-e.on{opacity:1}
 .ai-z{border-radius:3px}
-.ai-z.sup{background:rgba(246,70,93,.13);border-top:1px solid rgba(246,70,93,.55);border-bottom:1px solid rgba(246,70,93,.25)}
-.ai-z.dem{background:rgba(14,203,129,.13);border-top:1px solid rgba(14,203,129,.25);border-bottom:1px solid rgba(14,203,129,.55)}
-.ai-z b{position:absolute;right:6px;font-size:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap;text-shadow:0 1px 2px #000}
+.ai-z.sup{background:linear-gradient(180deg,rgba(246,70,93,.20),rgba(246,70,93,.07));border-top:1px solid rgba(246,70,93,.6)}
+.ai-z.dem{background:linear-gradient(0deg,rgba(14,203,129,.20),rgba(14,203,129,.07));border-bottom:1px solid rgba(14,203,129,.6)}
+.ai-z.w.on{opacity:.6}
+.ai-z b{position:absolute;left:8px;font-size:10px;font-weight:700;letter-spacing:.04em;white-space:nowrap;text-shadow:0 1px 2px #000}
 .ai-z.sup b{top:2px;color:#ff8a9a}.ai-z.dem b{bottom:2px;color:#5ee0aa}
-.ai-l{height:0;border-top:2px dashed rgba(56,189,248,.9)}
-.ai-t{height:0;border-top:2px solid rgba(56,189,248,.85)}
+.ai-k{height:0;border-top:1px dashed rgba(224,180,0,.55)}
+.ai-f{height:0;border-top:1px dotted rgba(192,132,252,.75)}
+.ai-g{background:rgba(192,132,252,.10);border-top:1px solid rgba(192,132,252,.35);border-bottom:1px solid rgba(192,132,252,.35)}
+.ai-t{height:0;border-top:2px solid rgba(56,189,248,.9)}
+.ai-tg{height:0;border-top:2px dashed rgba(14,203,129,.9)}
+.ai-iv{height:0;border-top:2px dashed rgba(246,70,93,.9)}
 .ai-p{height:0;border-top:2px dashed #facc15}
-.ai-o{height:0;border-top:1px dashed rgba(255,255,255,.55)}
-.ai-band{background:rgba(120,140,255,.07);border-top:1px dotted rgba(140,160,255,.5);border-bottom:1px dotted rgba(140,160,255,.5)}
-.ai-tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:rgba(8,12,16,.82);white-space:nowrap}
-.ai-box{position:absolute;left:10px;bottom:34px;max-width:min(58%,360px);padding:8px 10px;border-radius:10px;background:rgba(8,12,16,.86);border:1px solid rgba(56,189,248,.35);font-size:11px;line-height:1.45;color:#d7dce6;pointer-events:none;display:none}
-.ai-layer.on .ai-box{display:block}
-.ai-box b.u{color:#0ecb81}.ai-box b.d{color:#f6465d}.ai-box b.m{color:#facc15}
-.ai-box small{display:block;margin-top:3px;color:#8b92a5;font-size:9.5px}
+.ai-p.up{border-color:#0ecb81}.ai-p.dn{border-color:#f6465d}.ai-p.w.on{opacity:.4}
+.ai-ph{font-size:13px;font-weight:900;line-height:1}.ai-ph.up{color:#0ecb81}.ai-ph.dn{color:#f6465d}
+.ai-rr{border-radius:3px}.ai-rr.win{background:rgba(14,203,129,.22);border:1px solid rgba(14,203,129,.6)}.ai-rr.loss{background:rgba(246,70,93,.22);border:1px solid rgba(246,70,93,.6)}
+.ai-tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:rgba(8,12,16,.85);white-space:nowrap;color:#cfd6e4;border:1px solid rgba(255,255,255,.1)}
+.ai-tag.up{color:#5ee0aa}.ai-tag.dn{color:#ff8a9a}.ai-tag.rrt{color:#facc15}
+.ai-pill{position:absolute;left:auto;top:0;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:99px;background:rgba(8,12,16,.88);border:1px solid rgba(255,255,255,.14);color:#cfd6e4;white-space:nowrap;will-change:transform}
+.ai-pill.k{color:#e0b400}.ai-pill.f{color:#c084fc}.ai-pill.tg{color:#0ecb81;border-color:rgba(14,203,129,.5)}.ai-pill.iv{color:#f6465d;border-color:rgba(246,70,93,.5)}
+.ai-panel{position:absolute;left:10px;top:10px;width:min(310px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;pointer-events:auto;padding:0;border-radius:14px;background:rgba(10,14,20,.90);backdrop-filter:blur(6px);border:1px solid rgba(56,189,248,.35);box-shadow:0 8px 28px rgba(0,0,0,.5);font-size:11px;line-height:1.45;color:#d7dce6;display:none;z-index:6}
+.ai-layer.on .ai-panel{display:block}
+.ai-h{display:flex;align-items:center;gap:6px;padding:8px 10px;cursor:pointer;background:linear-gradient(90deg,rgba(56,189,248,.18),transparent);position:sticky;top:0;border-radius:14px 14px 0 0}
+.ai-h b{font-size:12px;flex:1}.ai-h i{font-style:normal;color:#8b92a5}.ai-t#aiAge,.ai-h .ai-t{font-size:9.5px;color:#8b92a5;border:0;height:auto}
+.ai-hd{padding:6px 10px;font-weight:600;color:#e8ecf2;font-size:11.5px}
+.ai-b{display:inline-block;font-size:9px;font-weight:800;padding:1px 6px;border-radius:99px;letter-spacing:.04em}
+.ai-b.g{background:rgba(14,203,129,.18);color:#5ee0aa}.ai-b.r{background:rgba(246,70,93,.18);color:#ff8a9a}.ai-b.y{background:rgba(250,204,21,.16);color:#facc15}
+.ai-meter{display:flex;align-items:center;gap:6px;padding:2px 10px 6px;font-size:8.5px;color:#8b92a5;font-weight:700}
+.ai-mb{flex:1;height:6px;border-radius:99px;background:linear-gradient(90deg,#f6465d,#3b4150 50%,#0ecb81);position:relative;overflow:hidden}
+.ai-mb i{position:absolute;left:calc(50% - 2px);top:-1px;width:4px;height:8px;border-radius:2px;background:#fff;will-change:transform}
+.ai-sec{padding:6px 10px 2px;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#38bdf8}
+.ai-sec small{text-transform:none;letter-spacing:0;font-weight:500;color:#8b92a5}
+.ai-row{padding:1px 10px}
+.ai-row .good{color:#5ee0aa}.ai-row .warn{color:#facc15}
+.ai-cf{display:flex;flex-wrap:wrap;gap:3px;padding:3px 10px}
+.ai-cf span{font-size:9.5px;padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.06);color:#9aa3b5}.ai-cf .ok{color:#5ee0aa;background:rgba(14,203,129,.12)}.ai-cf .no{color:#ff8a9a;background:rgba(246,70,93,.12)}
+.ai-sc{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:3px 10px}
+.ai-sc>div{border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:1px;font-size:10px}
+.ai-sc .up{background:rgba(14,203,129,.10);border:1px solid rgba(14,203,129,.3)}.ai-sc .dn{background:rgba(246,70,93,.10);border:1px solid rgba(246,70,93,.3)}
+.ai-sc .x{color:#8b92a5;font-size:9px}
+.ai-st{margin:3px 10px;padding:5px 7px;border-radius:8px;background:rgba(255,255,255,.04);border-left:3px solid #38bdf8}
+.ai-st small,.ai-dis{display:block;color:#8b92a5;font-size:9.5px}
+.ai-lv{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:2px 10px}
+.ai-lv>div{display:flex;gap:4px;align-items:baseline;font-size:10px}.ai-lv span{flex:1;color:#9aa3b5}.ai-lv .r{color:#ff8a9a}.ai-lv .g{color:#5ee0aa}.ai-lv small{color:#8b92a5;font-size:9px}
+.ai-op{padding:6px 10px;display:flex;gap:4px;align-items:center;flex-wrap:wrap;color:#8b92a5;font-size:10px}
+.ai-op button{pointer-events:auto;font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.15);background:transparent;color:#9aa3b5;cursor:pointer}.ai-op button.on{background:rgba(56,189,248,.18);color:#7dd3fc;border-color:rgba(56,189,248,.5)}
+.ai-dis{padding:2px 10px 10px}
 html.perf .ai-e{transition:none}
+.fs-btn{margin-left:auto;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
+.fs-btn:hover{border-color:var(--accent,#38bdf8)}
+#chartCard.fs{position:fixed;inset:0;z-index:9500;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--bg,#0b0e14);padding:10px;overflow:auto}
+#chartCard:fullscreen{display:flex;flex-direction:column;background:var(--bg,#0b0e14);padding:10px;overflow:auto}
+#chartCard.fs .chart-wrap,#chartCard:fullscreen .chart-wrap{flex:1;min-height:0}
+#chartCard.fs #tvChart,#chartCard:fullscreen #tvChart{height:100%!important;min-height:300px}
+body.fs-lock{overflow:hidden}
 </style>
 </head>
 <body>
@@ -893,8 +932,8 @@ html.perf .ai-e{transition:none}
         <div class="row"><h2>Macro 4H · 8H</h2><span class="badge accent">CONTEXTO</span></div>
         <div id="macroBox"><div class="muted small">Cargando velas de 4H y 8H…</div></div>
       </div>
-      <div class="card span12" data-p1="1">
-        <div class="row"><h2 id="chartTitle">Gráfico 5M · BTC/USDT</h2><span class="badge accent">LONG / SHORT</span></div>
+      <div class="card span12" data-p1="1" id="chartCard">
+        <div class="row"><h2 id="chartTitle">Gráfico 5M · BTC/USDT</h2><span class="badge accent">LONG / SHORT</span><button type="button" class="fs-btn" id="btnChartFs" title="Ver el gráfico en pantalla completa (Esc para salir)">⛶ Pantalla completa</button></div>
         <div class="tf-switch" id="tfSwitch">
           <button data-tf="1m">1m</button>
           <button data-tf="5m" class="active">5m</button>
@@ -5033,101 +5072,183 @@ function autoHeatHTML(){
 
 
 
-// ===== v8.20 ANÁLISIS AUTOMÁTICO EN EL GRÁFICO (orientativo; se activa con el chip «🧠 Análisis auto») =====
-const AI={layer:null,E:{},piv:null,pivAt:0,raf:0,sum:null,boxKey:""};
-function aiPivots(){
-  const cs=(state.candles["15m"]||[]).slice(-180),hi=[],lo=[];
-  for(let i=3;i<cs.length-3;i++){const c=cs[i];let H=true,L=true;
-    for(let k=1;k<=3;k++){if(cs[i-k].h>=c.h||cs[i+k].h>c.h)H=false;if(cs[i-k].l<=c.l||cs[i+k].l<c.l)L=false}
-    if(H)hi.push({t:c.t,p:c.h});if(L)lo.push({t:c.t,p:c.l})}
-  return{hi,lo}}
-function aiCompute(){
-  const px=state.price,a5=state.analysis["5m"];if(!Number.isFinite(px)||!a5)return null;
-  const atr5=a5.atr||40,atr15=(state.analysis["15m"]&&state.analysis["15m"].atr)||atr5*1.7;
-  if(!AI.piv||Date.now()-AI.pivAt>20000){AI.piv=aiPivots();AI.pivAt=Date.now()}
-  // sesgo por temporalidades (igual que el panel de tendencia)
-  let up=0,dn=0,n=0;
-  [["1m"],["3m"],["5m"],["15m"],["1h"]].forEach(([k])=>{const a=state.analysis[k];if(!a)return;const d=dirOf(a);n++;if(d==="LONG")up++;else if(d==="SHORT")dn++});
-  const mv=MAC&&MAC.last;if(mv){[mv.a4,mv.a8].forEach(a=>{if(!a)return;n++;if(a.bias==="LONG")up++;else if(a.bias==="SHORT")dn++})}
-  const bias=up>=dn+2?"U":dn>=up+2?"D":"M";
-  // zonas (clusters de pivotes de 15m)
-  const tol=Math.max(atr15*0.5,px*0.0004),all=AI.piv.hi.concat(AI.piv.lo).sort((a,b)=>a.p-b.p),zs=[];
+// ===== v8.26 ANÁLISIS AUTOMÁTICO PRO (orientativo; se activa con el chip «🧠 Análisis auto») =====
+const AI={layer:null,E:{},raf:0,M:null,box:null,html:"",cache:null,cacheKey:"",cacheAt:0,
+  opts:(function(){const d={fib:true,scen:true,lv:true,collapsed:window.innerWidth<700};try{return Object.assign(d,JSON.parse(localStorage.getItem("ai_opts_v826")||"{}"))}catch(e){return d}})()};
+function aiSave(){try{localStorage.setItem("ai_opts_v826",JSON.stringify(AI.opts))}catch(e){}}
+function aiPiv(cs){const hi=[],lo=[],n=cs.length;for(let i=Math.max(3,n-220);i<n-3;i++){const c=cs[i];let H=true,L=true;
+  for(let k=1;k<=3;k++){if(cs[i-k].h>=c.h||cs[i+k].h>c.h)H=false;if(cs[i-k].l<=c.l||cs[i+k].l<c.l)L=false}
+  if(H)hi.push({t:c.t,p:c.h});if(L)lo.push({t:c.t,p:c.l})}return{hi,lo}}
+function aiSqueeze(cs){const cl=cs.map(c=>c.c);if(cl.length<110)return null;const w=[];
+  for(let e=cl.length-80;e<=cl.length;e++){const r=cl.slice(e-20,e),m=r.reduce((a,b)=>a+b,0)/20,sd=Math.sqrt(r.reduce((s,v)=>s+(v-m)*(v-m),0)/20);w.push(4*sd/m*100)}
+  const cur=w[w.length-1];return{w:cur,rank:w.filter(x=>x<=cur).length/w.length}}
+function aiStatic(tf,cs,A){
+  const P=aiPiv(cs),atr=A.atr,tol=Math.max(atr*.5,state.price*.0003),all=P.hi.concat(P.lo).sort((a,b)=>a.p-b.p),zs=[];
   all.forEach(x=>{const g=zs[zs.length-1];if(g&&x.p-g.hi<=tol){g.hi=x.p;g.n++;g.sum+=x.p;g.last=Math.max(g.last,x.t)}else zs.push({lo:x.p,hi:x.p,n:1,sum:x.p,last:x.t})});
-  const th=Math.max(atr5*0.35,1),fix=z=>{const m=z.sum/z.n;return{lo:Math.min(z.lo,m-th/2),hi:Math.max(z.hi,m+th/2),mid:m,n:z.n}};
-  const pick=(arr)=>{const g=arr.filter(z=>z.n>=2);return fix((g.length?g:arr)[0])};
-  const above=zs.filter(z=>z.lo>px+atr5*0.2).sort((a,b)=>a.lo-b.lo),below=zs.filter(z=>z.hi<px-atr5*0.2).sort((a,b)=>b.hi-a.hi);
-  const sup=above.length?pick(above):null,dem=below.length?pick(below):null;
-  // línea de tendencia: dos últimos mínimos crecientes (sesgo alcista) o dos máximos decrecientes (bajista)
-  let tl=null;
-  if(bias==="U"&&AI.piv.lo.length>=2){const a=AI.piv.lo[AI.piv.lo.length-2],b=AI.piv.lo[AI.piv.lo.length-1];if(b.p>a.p&&b.t-a.t>=2700000)tl={a,b}}
-  if(bias==="D"&&AI.piv.hi.length>=2){const a=AI.piv.hi[AI.piv.hi.length-2],b=AI.piv.hi[AI.piv.hi.length-1];if(b.p<a.p&&b.t-a.t>=2700000)tl={a,b}}
-  // objetivo e invalidación según el sesgo
-  let tgt=null,inv=null;
-  if(bias==="U"){tgt=sup?{p:sup.lo,z:sup}:null;inv=dem?{p:dem.lo}:null}
-  else if(bias==="D"){tgt=dem?{p:dem.hi,z:dem}:null;inv=sup?{p:sup.hi}:null}
-  const rs=state.candles["5m"]||[],last12=rs.slice(-13,-1);
-  const rangeH=last12.length?Math.max(...last12.map(c=>c.h)):null,rangeL=last12.length?Math.min(...last12.map(c=>c.l)):null;
-  return{px,atr5,bias,up,dn,n,sup,dem,tl,tgt,inv,rangeH,rangeL,open:state.open5m,vwap:a5.vwap,imb:state.imbalance}}
+  const th=Math.max(atr*.3,1),zones=zs.map(z=>{const m=z.sum/z.n;return{lo:Math.min(z.lo,m-th/2),hi:Math.max(z.hi,m+th/2),mid:m,n:z.n,last:z.last}});
+  // estructura de mercado
+  const H=P.hi.slice(-2),L=P.lo.slice(-2);let struct="Sin estructura clara",sd=0;
+  if(H.length===2&&L.length===2){const hu=H[1].p>H[0].p,lu=L[1].p>L[0].p;
+    if(hu&&lu){struct="Alcista · máximos y mínimos crecientes";sd=1}else if(!hu&&!lu){struct="Bajista · máximos y mínimos decrecientes";sd=-1}
+    else if(hu&&!lu)struct="Expansión · el precio abre rango (más volatilidad)";else struct="Compresión · el rango se estrecha (posible ruptura)"}
+  // fibonacci del último tramo
+  let fib=null;const lh=P.hi[P.hi.length-1],ll=P.lo[P.lo.length-1];
+  if(lh&&ll&&Math.abs(lh.p-ll.p)>=1.5*atr){const up=ll.t<lh.t,hi=lh.p,lo=ll.p,f=r=>up?hi-(hi-lo)*r:lo+(hi-lo)*r;fib={up,hi,lo,lv:[.382,.5,.618,.786].map(r=>({r,p:f(r)}))}}
+  const rs=cs.slice(-25,-1),rh=rs.length?Math.max(...rs.map(c=>c.h)):null,rl=rs.length?Math.min(...rs.map(c=>c.l)):null;
+  return{tf,P,zones,struct,sd,fib,rh,rl,sq:aiSqueeze(cs),lastHi:lh,lastLo:ll}}
+function aiBias(){let s=0,m=0;["1m","3m","5m","15m","1h"].forEach(k=>{const a=state.analysis[k];if(!a)return;m+=1;const d=dirOf(a);s+=d==="LONG"?1:d==="SHORT"?-1:0});
+  const mv=MAC&&MAC.last;if(mv)[mv.a4,mv.a8].forEach(a=>{if(!a)return;m+=1.5;s+=a.bias==="LONG"?1.5:a.bias==="SHORT"?-1.5:0});
+  const sc=m?Math.round(s/m*100):0;return{score:sc,up:s>0?sc:0}}
+function aiLive(S0,A,px,tf){
+  const atr=A.atr,cs=state.candles[tf],n=cs.length,bs=aiBias(),score=bs.score,lean=score>=30?"U":score<=-30?"D":"M",strong=Math.abs(score)>=65;
+  const sup=S0.zones.filter(z=>z.lo>px+atr*.15).sort((a,b)=>a.lo-b.lo).slice(0,2),dem=S0.zones.filter(z=>z.hi<px-atr*.15).sort((a,b)=>b.hi-a.hi).slice(0,2);
+  const inZ=S0.zones.find(z=>px>=z.lo&&px<=z.hi)||null;
+  // trend line
+  let tl=null;const P=S0.P;
+  if(lean==="U"&&P.lo.length>=2){const a=P.lo[P.lo.length-2],b=P.lo[P.lo.length-1];if(b.p>a.p&&b.t-a.t>=TF_SEC[tf]*1000*4)tl={a,b}}
+  if(lean==="D"&&P.hi.length>=2){const a=P.hi[P.hi.length-2],b=P.hi[P.hi.length-1];if(b.p<a.p&&b.t-a.t>=TF_SEC[tf]*1000*4)tl={a,b}}
+  // escenarios
+  const s0=sup[0],d0=dem[0],s1=sup[1],d1=dem[1];
+  const bull={trig:s0?s0.hi:px+.8*atr,t1:s1?s1.lo:(s0?s0.hi+1.5*atr:px+2*atr),t2:(s0?s0.hi:px)+3*atr,inv:d0?d0.lo:px-1.2*atr};
+  const bear={trig:d0?d0.lo:px-.8*atr,t1:d1?d1.hi:(d0?d0.lo-1.5*atr:px-2*atr),t2:(d0?d0.lo:px)-3*atr,inv:s0?s0.hi:px+1.2*atr};
+  const pBull=clamp(50+score*.25,28,72);
+  // niveles clave
+  const kl=[];const pd=state.prevDay;if(pd){kl.push({k:"PDH",n:"Máx. de ayer",p:pd.h});kl.push({k:"PDL",n:"Mín. de ayer",p:pd.l})}if(Number.isFinite(A.vwap))kl.push({k:"VWAP",n:"VWAP",p:A.vwap});if(Number.isFinite(A.e21))kl.push({k:"EMA21",n:"EMA 21",p:A.e21});
+  // setups (estrategias)
+  const setups=[];const e21=A.e21,rsi=A.rsi,adx=A.adx;
+  const mkS=(name,side,status,why,entry,stop,target)=>{const risk=Math.abs(entry-stop),rr=risk>0&&target!=null?Math.abs(target-entry)/risk:null;if(rr!=null&&rr<1&&status==="ACTIVA"){status="VIGILANDO";why+=" · R:R bajo, mejor esperar mejor precio"}setups.push({name,side,status,why,entry,stop,target,rr})};
+  const tgtL=s0?s0.lo:px+2*atr,tgtS=d0?d0.hi:px-2*atr;
+  if(d0){const dist=px-d0.hi;if(dist<=.5*atr)mkS("Rebote en demanda","LONG",dist<=.15*atr&&rsi<48?"ACTIVA":"VIGILANDO","Precio en/cerca de zona de compra con "+d0.n+" toques"+(rsi<48?" y RSI bajo":""),px,d0.lo-.25*atr,tgtL)}
+  if(s0){const dist=s0.lo-px;if(dist<=.5*atr)mkS("Rechazo en oferta","SHORT",dist<=.15*atr&&rsi>52?"ACTIVA":"VIGILANDO","Precio en/cerca de zona de venta con "+s0.n+" toques"+(rsi>52?" y RSI alto":""),px,s0.hi+.25*atr,tgtS)}
+  if(Number.isFinite(e21)){const d=px-e21;
+    if(lean==="U"&&d>=-.2*atr&&d<=1.2*atr)mkS("Pullback a EMA21 en tendencia","LONG",d<=.6*atr&&rsi>=38&&rsi<=58?"ACTIVA":"VIGILANDO","Tendencia alcista y el precio vuelve a la media",px,Math.min(e21,px)-.5*atr,tgtL);
+    if(lean==="D"&&d<=.2*atr&&d>=-1.2*atr)mkS("Pullback a EMA21 en tendencia","SHORT",d>=-.6*atr&&rsi>=42&&rsi<=62?"ACTIVA":"VIGILANDO","Tendencia bajista y el precio vuelve a la media",px,Math.max(e21,px)+.5*atr,tgtS);
+    if(Math.abs(d)>=2.2*atr)mkS("Extensión (posible agotamiento)",d>0?"SHORT":"LONG",(d>0?rsi>72:rsi<28)?"ACTIVA":"VIGILANDO","Precio a "+(Math.abs(d)/atr).toFixed(1)+" ATR de su media: estirado",px,d>0?px+.8*atr:px-.8*atr,e21)}
+  const pc=cs[n-2];
+  if(pc){const bz=S0.zones.find(z=>pc.c>z.hi&&pc.o<z.hi+atr*.5&&px>=z.hi-.1*atr&&px<=z.hi+.6*atr),sz=S0.zones.find(z=>pc.c<z.lo&&pc.o>z.lo-atr*.5&&px<=z.lo+.1*atr&&px>=z.lo-.6*atr);
+    if(bz)mkS("Ruptura y retesteo","LONG","ACTIVA","Rompió resistencia ($"+fmt(bz.hi,0)+") y vuelve a probarla como soporte",px,bz.lo-.3*atr,tgtL);
+    if(sz)mkS("Ruptura y retesteo","SHORT","ACTIVA","Perdió soporte ($"+fmt(sz.lo,0)+") y vuelve a probarlo como resistencia",px,sz.hi+.3*atr,tgtS)}
+  if(adx!=null&&adx<20&&S0.rh!=null){if(px-S0.rl<=.3*atr)mkS("Rango: comprar el piso","LONG","ACTIVA","ADX "+Math.round(adx)+": mercado en rango, precio en el piso ($"+fmt(S0.rl,0)+")",px,S0.rl-.4*atr,S0.rh-.2*atr);
+    else if(S0.rh-px<=.3*atr)mkS("Rango: vender el techo","SHORT","ACTIVA","ADX "+Math.round(adx)+": mercado en rango, precio en el techo ($"+fmt(S0.rh,0)+")",px,S0.rh+.4*atr,S0.rl+.2*atr)}
+  if(S0.sq&&S0.sq.rank<=.2)mkS("Compresión de Bollinger (squeeze)",lean==="U"?"LONG":lean==="D"?"SHORT":"NEUTRO","VIGILANDO","Bandas muy estrechas ("+Math.round(S0.sq.rank*100)+"% más bajas): suele venir un movimiento fuerte; espera la ruptura",px,null,null);
+  if(S0.fib){const f=S0.fib,a=f.lv[1].p,b=f.lv[2].p,lo=Math.min(a,b),hi=Math.max(a,b);const inB=px>=lo-.1*atr&&px<=hi+.1*atr;
+    if(inB||(Math.abs(px-(lo+hi)/2)<=.8*atr))mkS("Retroceso Fibonacci (zona 0.5–0.618)",f.up?"LONG":"SHORT",inB?"ACTIVA":"VIGILANDO","Corrección al "+(f.up?"alza":"baja")+" llegó a la zona de oro",px,f.up?Math.min(f.lo,lo-.4*atr):Math.max(f.hi,hi+.4*atr),f.up?f.hi:f.lo)}
+  setups.sort((a,b)=>(a.status==="ACTIVA"?0:1)-(b.status==="ACTIVA"?0:1));
+  // confluencia
+  const dirv=lean==="U"?1:lean==="D"?-1:0,CF=[];
+  const add=(t,v)=>CF.push({t,v});
+  add("Marcos de tiempo ("+(score>0?"+":"")+score+")",dirv?Math.sign(score)*dirv:0);add("Estructura",S0.sd*(dirv||0));
+  if(Number.isFinite(A.vwap))add("Precio "+(px>A.vwap?"sobre":"bajo")+" VWAP",(px>A.vwap?1:-1)*(dirv||0));
+  add("Libro de órdenes",Math.abs(state.imbalance)>.06?Math.sign(state.imbalance)*(dirv||0):0);
+  if(A.macd&&Number.isFinite(A.macd.hist))add("MACD "+(A.macd.hist>0?"positivo":"negativo"),(A.macd.hist>0?1:-1)*(dirv||0));
+  if(Number.isFinite(e21)&&Number.isFinite(A.e9))add("EMA 9 "+(A.e9>e21?"sobre":"bajo")+" EMA 21",(A.e9>e21?1:-1)*(dirv||0));
+  add("RSI "+Math.round(rsi||50)+(rsi>70?" (sobrecompra)":rsi<30?" (sobreventa)":""),(rsi>70||rsi<30)?(dirv>0?(rsi>70?-1:1):dirv<0?(rsi<30?-1:1):0):(dirv>0?(rsi>=50?1:0):dirv<0?(rsi<=50?1:0):0));
+  const aligned=CF.filter(c=>c.v>0).length;
+  // titular
+  let head;if(lean==="U")head=(strong?"Sesgo alcista fuerte":"Sesgo alcista moderado")+(d0?" · lo ideal es comprar retrocesos cerca de $"+fmt(d0.mid,0):" · sin demanda cercana, cuidado con perseguir");
+  else if(lean==="D")head=(strong?"Sesgo bajista fuerte":"Sesgo bajista moderado")+(s0?" · lo ideal es vender rebotes cerca de $"+fmt(s0.mid,0):" · sin oferta cercana, cuidado con perseguir");
+  else head="Mercado mixto"+(S0.rh!=null?" · rango $"+fmt(S0.rl,0)+" – $"+fmt(S0.rh,0)+": rebota entre extremos hasta que rompa":"");
+  return{at:Date.now(),tf,px,atr,score,lean,strong,sup,dem,inZ,tl,bull,bear,pBull,kl,setups,CF,aligned,head,S0,A}}
+function aiModel(){
+  const tf=state.chartTF||"5m",cs=state.candles[tf],A=state.analysis[tf]||state.analysis["5m"],px=state.price;
+  if(!cs||cs.length<60||!A||!Number.isFinite(px)||!(A.atr>0))return null;
+  const key=tf+"|"+cs[cs.length-1].t+"|"+cs.length;
+  if(!AI.cache||AI.cacheKey!==key||Date.now()-AI.cacheAt>15000){AI.cache=aiStatic(tf,cs,A);AI.cacheKey=key;AI.cacheAt=Date.now()}
+  return aiLive(AI.cache,A,px,tf)}
 function aiInit(){
   const wrap=$("tvChart")&&$("tvChart").parentNode;if(!wrap||AI.layer||!tvChart)return;
-  const L=document.createElement("div");L.className="ai-layer";
-  const mk=(k,cls,inner)=>{const e=document.createElement("div");e.className="ai-e "+cls;if(inner)e.innerHTML=inner;L.appendChild(e);AI.E[k]=e};
-  mk("band","ai-band");mk("open","ai-o");mk("openT","","<span class='ai-tag' style='color:#d7dce6'></span>");
-  mk("sup","ai-z sup","<b></b>");mk("dem","ai-z dem","<b></b>");
-  mk("tl","ai-t");mk("tlT","","<span class='ai-tag' style='color:#7dd3fc'>Tendencia</span>");
-  mk("pj","ai-p");mk("pjT","","<span class='ai-tag' style='color:#facc15'></span>");
-  mk("inv","ai-l");mk("invT","","<span class='ai-tag' style='color:#7dd3fc'></span>");
-  const box=document.createElement("div");box.className="ai-box";L.appendChild(box);AI.box=box;
-  wrap.appendChild(L);AI.layer=L;
+  const L=document.createElement("div");L.className="ai-layer";wrap.appendChild(L);AI.layer=L;
+  const box=document.createElement("div");box.className="ai-panel";L.appendChild(box);AI.box=box;
+  box.addEventListener("click",e=>{const b=e.target.closest("[data-ai]");if(!b)return;const k=b.dataset.ai;if(k==="col")AI.opts.collapsed=!AI.opts.collapsed;else AI.opts[k]=!AI.opts[k];aiSave();AI.html="";aiPanel();AI.kick&&AI.kick()});
   AI.kick=()=>{if(AI.raf)return;AI.raf=requestAnimationFrame(()=>{AI.raf=0;try{aiDraw()}catch(e){}})};
   try{tvChart.timeScale().subscribeVisibleLogicalRangeChange(AI.kick)}catch(e){}
   ["wheel","pointerdown","touchmove"].forEach(ev=>wrap.addEventListener(ev,()=>{AI.kick();setTimeout(AI.kick,120)},{passive:true}));
   try{new ResizeObserver(AI.kick).observe(wrap)}catch(e){}}
 function aiKick(){if(AI.kick)AI.kick();else if(LAYERS.ai){try{aiInit();if(AI.kick)AI.kick()}catch(e){}}}
-function aiPlace(e,x,y,w,h){const k=Math.round(x)+"|"+Math.round(y)+"|"+Math.round(w)+"|"+Math.round(h);if(e._k===k)return;e._k=k;e.style.transform="translate3d("+Math.round(x)+"px,"+Math.round(y)+"px,0)";if(w!=null)e.style.width=Math.round(w)+"px";if(h!=null)e.style.height=Math.round(h)+"px"}
-function aiLine(e,x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)*180/Math.PI;const k=[x1,y1,x2,y2].map(Math.round).join("|");if(e._k===k)return;e._k=k;e.style.width=Math.round(len)+"px";e.style.transform="translate3d("+Math.round(x1)+"px,"+Math.round(y1)+"px,0) rotate("+ang.toFixed(2)+"deg)"}
+function aiEl(k,cls,inner){let e=AI.E[k];if(!e){e=document.createElement("div");e.className="ai-e "+cls;if(inner!=null)e.innerHTML=inner;AI.layer.insertBefore(e,AI.box);AI.E[k]=e}return e}
+function aiPos(e,x,y,w,h){const k=Math.round(x)+"|"+Math.round(y)+"|"+Math.round(w)+"|"+Math.round(h);if(e._k===k)return;e._k=k;e.style.transform="translate3d("+Math.round(x)+"px,"+Math.round(y)+"px,0)";if(w!=null)e.style.width=Math.round(w)+"px";if(h!=null)e.style.height=Math.round(h)+"px"}
+function aiLn(e,x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)*180/Math.PI,k=[x1,y1,x2,y2].map(Math.round).join("|");if(e._k===k)return;e._k=k;e.style.width=Math.round(len)+"px";e.style.transform="translate3d("+Math.round(x1)+"px,"+Math.round(y1)+"px,0) rotate("+ang.toFixed(2)+"deg)"}
+function aiPanel(){
+  const M=AI.M,box=AI.box;if(!box)return;
+  if(!M){const h="<div class='ai-h'><b>🧠 Análisis auto</b><span>reuniendo datos (pocas velas en este marco)…</span></div>";if(AI.html!==h){AI.html=h;box.innerHTML=h}return}
+  const $f=v=>"$"+fmt(v,0),sg=(a,b)=>(b>=a?"+":"−")+"$"+fmt(Math.abs(b-a),0);
+  const col=AI.opts.collapsed,bc=M.lean==="U"?"g":M.lean==="D"?"r":"y",bt=M.lean==="U"?"ALCISTA":M.lean==="D"?"BAJISTA":"MIXTO";
+  let h=`<div class="ai-h" data-ai="col"><b>🧠 Análisis auto · ${M.tf.toUpperCase()}</b><span class="ai-b ${bc}">${bt}${M.strong?" fuerte":""}</span><span class="ai-t" id="aiAge"></span><i>${col?"▸":"▾"}</i></div>`;
+  if(!col){
+    h+=`<div class="ai-hd">${M.head}</div>
+    <div class="ai-meter"><span>BAJISTA</span><div class="ai-mb"><i style="transform:translateX(${(M.score/100*50).toFixed(1)}%)"></i></div><span>ALCISTA</span></div>
+    <div class="ai-sec">Estructura</div><div class="ai-row">${M.S0.struct}</div>
+    <div class="ai-row">${M.lean==="M"?"Confluencia: sin sesgo claro, los factores no se alinean":`Confluencia: <b class="${M.aligned>=5?"good":M.aligned>=3?"warn":""}">${M.aligned}/${M.CF.length}</b> factores a favor del sesgo`}</div>
+    <div class="ai-cf">${M.CF.map(c=>`<span class="${c.v>0?"ok":c.v<0?"no":""}">${c.v>0?"✔":c.v<0?"✖":"•"} ${c.t}</span>`).join("")}</div>
+    <div class="ai-sec">Escenarios <small>(inclinación del sesgo, no probabilidad)</small></div>
+    <div class="ai-sc"><div class="up"><b>🟢 Alcista ${Math.round(M.pBull)}%</b><span>Si rompe ${$f(M.bull.trig)}</span><span>T1 ${$f(M.bull.t1)} (${sg(M.px,M.bull.t1)})</span><span>T2 ${$f(M.bull.t2)}</span><span class="x">Invalida bajo ${$f(M.bull.inv)}</span></div>
+      <div class="dn"><b>🔴 Bajista ${100-Math.round(M.pBull)}%</b><span>Si pierde ${$f(M.bear.trig)}</span><span>T1 ${$f(M.bear.t1)} (${sg(M.px,M.bear.t1)})</span><span>T2 ${$f(M.bear.t2)}</span><span class="x">Invalida sobre ${$f(M.bear.inv)}</span></div></div>
+    <div class="ai-sec">Estrategias detectadas</div>`;
+    h+=M.setups.length?M.setups.slice(0,5).map(s=>`<div class="ai-st"><div><b>${s.name}</b> <span class="ai-b ${s.side==="LONG"?"g":s.side==="SHORT"?"r":"y"}">${s.side==="NEUTRO"?"VIGILAR":s.side}</span> <span class="ai-b ${s.status==="ACTIVA"?"g":"y"}">${s.status}</span></div><small>${s.why}</small>${s.stop!=null&&s.target!=null?`<small>Entrada ${$f(s.entry)} · SL ${$f(s.stop)} · TP ${$f(s.target)}${s.rr?" · R:R "+s.rr.toFixed(1):""}</small>`:""}</div>`).join(""):`<div class="ai-row" style="color:var(--muted,#8b93a5)">Ninguna estrategia con condiciones claras ahora. Esperar es una posición válida.</div>`;
+    h+=`<div class="ai-sec">Niveles clave</div><div class="ai-lv">${M.sup.slice(0,2).map(z=>`<div><span class="r">Oferta ${"●".repeat(Math.min(3,z.n-1||1))}</span><b>${$f(z.mid)}</b><small>${sg(M.px,z.mid)}</small></div>`).join("")}${M.dem.slice(0,2).map(z=>`<div><span class="g">Demanda ${"●".repeat(Math.min(3,z.n-1||1))}</span><b>${$f(z.mid)}</b><small>${sg(M.px,z.mid)}</small></div>`).join("")}${M.kl.map(k=>`<div><span>${k.n}</span><b>${$f(k.p)}</b><small>${sg(M.px,k.p)}</small></div>`).join("")}</div>
+    <div class="ai-op">Mostrar: <button data-ai="fib" class="${AI.opts.fib?"on":""}">Fibonacci</button><button data-ai="scen" class="${AI.opts.scen?"on":""}">Escenarios</button><button data-ai="lv" class="${AI.opts.lv?"on":""}">Niveles</button></div>
+    <small class="ai-dis">Lectura automática orientativa basada en pivotes, tendencia y volatilidad. No es una predicción ni consejo financiero.</small>`}
+  if(AI.html!==h){AI.html=h;box.innerHTML=h}
+  const age=$("aiAge");if(age)age.textContent="hace "+Math.round((Date.now()-M.at)/1000)+" s"}
 function aiDraw(){
-  if(!AI.layer||!candleSeries)return;
-  const on=!!LAYERS.ai;AI.layer.classList.toggle("on",on);if(!on)return;
-  const S=AI.sum;Object.values(AI.E).forEach(e=>e.classList.remove("on"));if(!S)return;
+  if(!AI.layer||!candleSeries)return;const on=!!LAYERS.ai;AI.layer.classList.toggle("on",on);if(!on)return;
+  Object.values(AI.E).forEach(e=>e.classList.remove("on"));const M=AI.M;aiPanel();if(!M)return;
   const H=AI.layer.clientHeight,pw=(()=>{try{return tvChart.priceScale("right").width()}catch(e){return 60}})(),W=Math.max(0,AI.layer.clientWidth-pw);
-  const Y=p=>{const y=candleSeries.priceToCoordinate(p);return(y==null||!Number.isFinite(y))?null:y};
-  const show=k=>AI.E[k].classList.add("on");
-  // banda de rango esperado + apertura
-  const yo=Number.isFinite(S.open)?Y(S.open):null;
-  if(yo!=null&&yo>=0&&yo<=H){const y1=Y(S.open+S.atr5*0.8),y2=Y(S.open-S.atr5*0.8);
-    if(y1!=null&&y2!=null){aiPlace(AI.E.band,0,Math.min(y1,y2),W,Math.abs(y2-y1));show("band")}
-    aiPlace(AI.E.open,0,yo,W,0);show("open");const t=AI.E.openT.firstChild;const tx="Apertura 5M · banda = rango típico de la vela";if(t.textContent!==tx)t.textContent=tx;aiPlace(AI.E.openT,6,yo-16);show("openT")}
-  const zone=(k,z,name)=>{if(!z)return;const y1=Y(z.hi),y2=Y(z.lo);if(y1==null||y2==null||y2<0||y1>H)return;
-    aiPlace(AI.E[k],0,y1,W,Math.max(6,y2-y1));const b=AI.E[k].firstChild,tx=name+" "+Math.round(z.mid).toLocaleString("en-US")+(z.n>1?" · "+z.n+" toques":"");if(b.textContent!==tx)b.textContent=tx;show(k)};
-  zone("sup",S.sup,"OFERTA (zona de venta)");zone("dem",S.dem,"DEMANDA (zona de compra)");
-  const ts=tvChart.timeScale(),X=t=>{try{const x=ts.timeToCoordinate(Math.floor(t/1000));return(x==null||!Number.isFinite(x))?null:x}catch(e){return null}};
+  const Y=p=>{const y=candleSeries.priceToCoordinate(p);return(y==null||!Number.isFinite(y))?null:y},ts=tvChart.timeScale(),X=t=>{try{const x=ts.timeToCoordinate(Math.floor(t/1000));return(x==null||!Number.isFinite(x))?null:x}catch(e){return null}};
+  const show=e=>e.classList.add("on"),labels=[],fm=v=>"$"+fmt(v,0),sgn=v=>(v>=0?"+":"−")+"$"+fmt(Math.abs(v),0);
+  const pill=(k,y,txt,cls)=>{const e=aiEl(k,"ai-r ai-pill "+(cls||""));if(e.textContent!==txt)e.textContent=txt;e.style.right=(pw+6)+"px";e._y=y;labels.push(e);show(e)};
+  const xl=(()=>{const cs=state.candles[M.tf],l=cs&&cs[cs.length-1];const x=l?X(l.t):null;return x==null?W-120:Math.min(x,W-60)})(),yp=Y(M.px);
+  // zonas de oferta / demanda
+  const zone=(k,z,cls,name)=>{if(!z)return;const y1=Y(z.hi),y2=Y(z.lo);if(y1==null||y2==null||y2<0||y1>H)return;const e=aiEl(k,"ai-z "+cls,"<b></b>");aiPos(e,0,y1,W,Math.max(7,y2-y1));
+    const b=e.firstChild,tx=name+" · "+fm(z.mid)+" "+"●".repeat(Math.min(3,Math.max(1,z.n-1)));if(b.textContent!==tx)b.textContent=tx;show(e)};
+  zone("zs0",M.sup[0],"sup","OFERTA");zone("zs1",M.sup[1],"sup w","OFERTA");zone("zd0",M.dem[0],"dem","DEMANDA");zone("zd1",M.dem[1],"dem w","DEMANDA");
+  // niveles clave
+  if(AI.opts.lv)M.kl.forEach(k=>{const y=Y(k.p);if(y==null||y<0||y>H)return;const e=aiEl("kl"+k.k,"ai-k");aiPos(e,0,y,W,0);show(e);pill("kp"+k.k,y,k.k+" "+fm(k.p),"k")});
+  // fibonacci
+  if(AI.opts.fib&&M.S0.fib){const f=M.S0.fib;const ya=Y(f.lv[1].p),yb=Y(f.lv[2].p);
+    if(ya!=null&&yb!=null){const e=aiEl("fg","ai-g");aiPos(e,0,Math.min(ya,yb),W,Math.abs(yb-ya));show(e)}
+    f.lv.forEach((l,i)=>{const y=Y(l.p);if(y==null||y<0||y>H)return;const e=aiEl("fl"+i,"ai-f");aiPos(e,0,y,W,0);show(e);pill("fp"+i,y,"Fib "+l.r+" "+fm(l.p),"f")})}
   // línea de tendencia
-  if(S.tl){const xa=X(S.tl.a.t),xb=X(S.tl.b.t),ya=Y(S.tl.a.p),yb=Y(S.tl.b.p);
-    if(xa!=null&&xb!=null&&ya!=null&&yb!=null&&xb>xa){const m=(yb-ya)/(xb-xa),x2=W-6,y2=yb+m*(x2-xb);
-      aiLine(AI.E.tl,xa,ya,x2,y2);show("tl");aiPlace(AI.E.tlT,Math.max(6,xb),Math.min(Math.max(10,yb+(S.bias==="U"?10:-24)),H-20));show("tlT")}}
-  // proyección al objetivo
-  const yp=Y(S.px);
-  if(S.tgt&&yp!=null){const yt=Y(S.tgt.p);if(yt!=null&&yt>=0&&yt<=H){const xn=(()=>{const c=state.candles[state.chartTF||"5m"],l=c&&c[c.length-1];const x=l?X(l.t):null;return x==null?W-70:Math.min(x+4,W-60)})();
-    aiLine(AI.E.pj,xn,yp,W-8,yt);show("pj");const t=AI.E.pjT.firstChild,d=S.tgt.p-S.px,tx="Objetivo $"+Math.round(S.tgt.p).toLocaleString("en-US")+" ("+(d>=0?"+":"−")+"$"+Math.abs(Math.round(d))+")";if(t.textContent!==tx)t.textContent=tx;
-    aiPlace(AI.E.pjT,Math.max(6,W-170),Math.min(Math.max(10,(yt+yp)/2-18),H-20));show("pjT")}}
-  // invalidación
-  if(S.inv){const yi=Y(S.inv.p);if(yi!=null&&yi>=0&&yi<=H){aiPlace(AI.E.inv,0,yi,W,0);show("inv");const t=AI.E.invT.firstChild,tx="Invalida si pierde $"+Math.round(S.inv.p).toLocaleString("en-US");if(t.textContent!==tx)t.textContent=tx;aiPlace(AI.E.invT,6,yi+(S.bias==="U"?3:-17));show("invT")}}
-  // caja de lectura
-  const fm=v=>"$"+Math.round(v).toLocaleString("en-US"),u=S.bias==="U",d=S.bias==="D";
-  const parts=[];
-  parts.push(`<b class="${u?"u":d?"d":"m"}">${u?"Sesgo ALCISTA":d?"Sesgo BAJISTA":"Mercado MIXTO"}</b> · ${S.up} alcistas / ${S.dn} bajistas de ${S.n} marcos`);
-  if(Number.isFinite(S.vwap))parts.push("Precio "+(S.px>S.vwap?"sobre":"bajo")+" VWAP");
-  if(Math.abs(S.imb)>0.06)parts.push("Libro "+(S.imb>0?"con más compra":"con más venta"));
-  if(S.bias==="M"&&S.rangeH!=null)parts.push("Rango reciente "+fm(S.rangeL)+" – "+fm(S.rangeH)+": suele rebotar entre los extremos");
-  else if(S.tgt)parts.push("Objetivo probable "+fm(S.tgt.p)+(S.inv?" · invalida si pierde "+fm(S.inv.p):""));
-  const html=parts.join("<br>")+"<small>Lectura automática orientativa; no es una predicción.</small>";
-  if(AI.boxKey!==html){AI.boxKey=html;AI.box.innerHTML=html}
-}
+  if(M.tl){const a=M.tl.a,b=M.tl.b,xa=X(a.t),xb=X(b.t),ya=Y(a.p),yb=Y(b.p);
+    if(xa!=null&&xb!=null&&ya!=null&&yb!=null&&xb>xa){const m=(yb-ya)/(xb-xa),x2=W-6,y2=yb+m*(x2-xb);aiLn(aiEl("tl","ai-t"),xa,ya,x2,y2);show(AI.E.tl);
+      const t=aiEl("tlT","ai-tag","Tendencia "+(M.lean==="U"?"alcista":"bajista"));aiPos(t,Math.max(6,xb+8),Math.min(Math.max(8,yb+(M.lean==="U"?10:-22)),H-20));show(t)}}
+  // escenarios proyectados
+  if(AI.opts.scen&&yp!=null){const paths=[["bull",M.bull,"up",M.lean!=="D"],["bear",M.bear,"dn",M.lean!=="U"]];
+    paths.forEach(([k,sc,cls,main])=>{const yt=Y(sc.t1);if(yt==null||yt<-20||yt>H+20)return;const xe=Math.min(W-14,xl+Math.max(70,(W-xl)*.78)),e=aiEl("pj"+k,"ai-p "+cls+(main?"":" w"));aiLn(e,xl,yp,xe,yt);show(e);
+      const h=aiEl("ph"+k,"ai-ph "+cls,cls==="up"?"▲":"▼");aiPos(h,xe-7,yt-(cls==="up"?10:7));show(h);
+      const l=aiEl("pl"+k,"ai-tag "+cls,"");const tx=(cls==="up"?"T1 ":"T1 ")+fm(sc.t1)+" ("+sgn(sc.t1-M.px)+")";if(l.textContent!==tx)l.textContent=tx;aiPos(l,Math.max(8,xe-118),yt+(cls==="up"?-28:12));show(l)});
+    const top=M.setups.find(s=>s.status==="ACTIVA"&&s.stop!=null&&s.target!=null&&s.side!=="NEUTRO");
+    if(top){const ye=Y(top.entry),ys=Y(top.stop),yt=Y(top.target);if(ye!=null&&ys!=null&&yt!=null){const x0=Math.min(W-150,xl+16),w=130;
+      const win=aiEl("rrw","ai-rr win");aiPos(win,x0,Math.min(ye,yt),w,Math.abs(yt-ye));show(win);const ls=aiEl("rrl","ai-rr loss");aiPos(ls,x0,Math.min(ye,ys),w,Math.abs(ys-ye));show(ls);
+      const lb=aiEl("rrt","ai-tag rrt","");const tx="🎯 "+top.name+" · "+top.side+(top.rr?" · R:R "+top.rr.toFixed(1):"");if(lb.textContent!==tx)lb.textContent=tx;aiPos(lb,x0,Math.min(Math.min(ye,yt),Math.min(ye,ys))-22);show(lb)}}}
+  // objetivo/invalidación principales
+  const tg=M.lean==="U"?M.bull.t1:M.lean==="D"?M.bear.t1:null,iv=M.lean==="U"?M.bull.inv:M.lean==="D"?M.bear.inv:null;
+  if(tg!=null){const y=Y(tg);if(y!=null&&y>=0&&y<=H){const e=aiEl("tg","ai-tg");aiPos(e,0,y,W,0);show(e);pill("tgp",y,"🎯 Objetivo "+fm(tg),"tg")}}
+  if(iv!=null){const y=Y(iv);if(y!=null&&y>=0&&y<=H){const e=aiEl("iv","ai-iv");aiPos(e,0,y,W,0);show(e);pill("ivp",y,"✖ Invalida "+fm(iv),"iv")}}
+  // evitar que las etiquetas del eje se encimen
+  labels.sort((a,b)=>a._y-b._y);let last=-99;labels.forEach(e=>{let y=Math.max(e._y-8,last+17);last=y;const k="y"+Math.round(y);if(e._yy!==k){e._yy=k;e.style.transform="translate3d(0,"+Math.round(y)+"px,0)"}})}
 setInterval(()=>{try{
   if(!LAYERS.ai){if(AI.layer&&AI.layer.classList.contains("on"))AI.layer.classList.remove("on");return}
   if(document.visibilityState!=="visible")return;
-  aiInit();AI.sum=aiCompute();aiKick()}catch(e){}},1000);
+  aiInit();AI.M=aiModel();aiKick()}catch(e){console.warn("ai",e)}},1000);
+
+// ===== v8.26 PANTALLA COMPLETA DEL GRÁFICO =====
+(function(){
+  const card=()=>$("chartCard"),btn=()=>$("btnChartFs");
+  const isFs=()=>!!(document.fullscreenElement||(card()&&card().classList.contains("fs")));
+  function after(){const b=btn();if(b)b.textContent=isFs()?"✕ Salir":"⛶ Pantalla completa";
+    [60,300].forEach(ms=>setTimeout(()=>{try{const w=$("tvChart");if(tvChart&&w)tvChart.resize(w.clientWidth,w.clientHeight)}catch(e){}try{aiKick()}catch(e){}try{updateChart()}catch(e){}},ms))}
+  async function toggle(){const c=card();if(!c)return;
+    if(isFs()){try{if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}c.classList.remove("fs");document.body.classList.remove("fs-lock");try{if(window._fsWL){window._fsWL.release();window._fsWL=null}}catch(e){}after();return}
+    let ok=false;try{if(c.requestFullscreen){await c.requestFullscreen();ok=true}}catch(e){}
+    if(!ok){c.classList.add("fs");document.body.classList.add("fs-lock")}
+    try{if(navigator.wakeLock)window._fsWL=await navigator.wakeLock.request("screen")}catch(e){}
+    after()}
+  document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#btnChartFs"))toggle()});
+  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement){const c=card();if(c)c.classList.remove("fs");document.body.classList.remove("fs-lock")}after()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&card()&&card().classList.contains("fs"))toggle()});
+  window.addEventListener("resize",()=>{if(isFs())after()});
+})();
 
 // ===== v8.15 HORARIO Y SESIÓN (historial embebido, por hora UTC) =====
 const HR_DATA=[[154, 128], [179, 144], [141, 120], [128, 107], [117, 86], [33, 24], [15, 11], [10, 7], [0, 0], [0, 0], [0, 0], [14, 13], [86, 73], [143, 111], [170, 138], [165, 145], [158, 128], [142, 108], [117, 93], [127, 98], [156, 130], [190, 158], [173, 131], [151, 113]],HR_TOT=2569,HR_HITS=2066,HR_SRC="9–29 nov 2026";
