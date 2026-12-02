@@ -3118,6 +3118,20 @@ function captureFactors(d){
     if(an5&&Number.isFinite(an5.rsi))f["RSI 5m"]=Math.round(an5.rsi);
     if(an5&&Number.isFinite(an5.vwap)&&Number.isFinite(px))f["Distancia a VWAP $"]=(px-an5.vwap).toFixed(1);
   }catch(e){}
+  try{const M=aiModel("5m");if(M){
+    const sd=d.side==="LONG"?"U":"D",opp=sd==="U"?"D":"U";
+    f["IA sesgo"]=M.lean==="M"?"Mixto":M.lean===sd?"A favor":"En contra";
+    f["IA confluencia"]=M.aligned+"/"+M.CF.length;
+    f["IA estructura"]=M.S0.sd===0?"Sin clara":((M.S0.sd>0)===(sd==="U"))?"A favor":"En contra";
+    const act=M.setups.find(s=>s.status==="ACTIVA");
+    f["IA jugada"]=act?act.name+" "+act.side:"Ninguna";
+    f["IA jugada a favor"]=act?(act.side===d.side?"Sí":act.side==="NEUTRO"?"—":"No"):"—";
+    if(act&&act.rr)f["IA R:R"]=act.rr.toFixed(1);
+    f["IA zona"]=M.inZ?((M.inZ.mid<M.px)?"En demanda":"En oferta"):"Libre";
+    if(M.dem[0])f["IA dist. demanda $"]=(M.px-M.dem[0].mid).toFixed(0);
+    if(M.sup[0])f["IA dist. oferta $"]=(M.sup[0].mid-M.px).toFixed(0);
+    const fb=M.S0.fib;if(fb){const lo=Math.min(fb.lv[1].p,fb.lv[2].p),hi=Math.max(fb.lv[1].p,fb.lv[2].p);f["IA zona de oro Fib"]=(M.px>=lo&&M.px<=hi)?"Sí":"No"}
+  }}catch(e){}
   f["Confianza"]=d.confidence;
   f["Régimen"]=d.regime?(d.regime.id==="SWEET_SPOT"?"Sweet Spot":d.regime.name):"—";
   f["Sesión"]=sessionInfo().session.split(" (")[0];
@@ -5150,12 +5164,13 @@ function aiLive(S0,A,px,tf){
   else if(lean==="D")head=(strong?"Sesgo bajista fuerte":"Sesgo bajista moderado")+(s0?" · lo ideal es vender rebotes cerca de $"+fmt(s0.mid,0):" · sin oferta cercana, cuidado con perseguir");
   else head="Mercado mixto"+(S0.rh!=null?" · rango $"+fmt(S0.rl,0)+" – $"+fmt(S0.rh,0)+": rebota entre extremos hasta que rompa":"");
   return{at:Date.now(),tf,px,atr,score,lean,strong,sup,dem,inZ,tl,bull,bear,pBull,kl,setups,CF,aligned,head,S0,A}}
-function aiModel(){
-  const tf=state.chartTF||"5m",cs=state.candles[tf],A=state.analysis[tf]||state.analysis["5m"],px=state.price;
+function aiModel(tfo){
+  const tf=tfo||state.chartTF||"5m",cs=state.candles[tf],A=state.analysis[tf]||state.analysis["5m"],px=state.price;
   if(!cs||cs.length<60||!A||!Number.isFinite(px)||!(A.atr>0))return null;
   const key=tf+"|"+cs[cs.length-1].t+"|"+cs.length;
-  if(!AI.cache||AI.cacheKey!==key||Date.now()-AI.cacheAt>15000){AI.cache=aiStatic(tf,cs,A);AI.cacheKey=key;AI.cacheAt=Date.now()}
-  return aiLive(AI.cache,A,px,tf)}
+  const C=AI.cm||(AI.cm={}),c=C[tf];
+  if(!c||c.key!==key||Date.now()-c.at>15000)C[tf]={key,at:Date.now(),S:aiStatic(tf,cs,A)};
+  return aiLive(C[tf].S,A,px,tf)}
 function aiInit(){
   const wrap=$("tvChart")&&$("tvChart").parentNode;if(!wrap||AI.layer||!tvChart)return;
   const L=document.createElement("div");L.className="ai-layer";wrap.appendChild(L);AI.layer=L;
