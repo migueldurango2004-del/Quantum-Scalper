@@ -744,9 +744,9 @@ html.tm .page:not(#page-resumen){display:none!important}
 .ai-tag.up{color:#5ee0aa}.ai-tag.dn{color:#ff8a9a}.ai-tag.rrt{color:#facc15}
 .ai-pill{position:absolute;left:auto;top:0;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:99px;background:rgba(8,12,16,.88);border:1px solid rgba(255,255,255,.14);color:#cfd6e4;white-space:nowrap;will-change:transform}
 .ai-pill.k{color:#e0b400}.ai-pill.f{color:#c084fc}.ai-pill.tg{color:#0ecb81;border-color:rgba(14,203,129,.5)}.ai-pill.iv{color:#f6465d;border-color:rgba(246,70,93,.5)}
-.ai-panel{position:absolute;left:10px;top:10px;width:min(310px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;pointer-events:auto;padding:0;border-radius:14px;background:rgba(10,14,20,.90);backdrop-filter:blur(6px);border:1px solid rgba(56,189,248,.35);box-shadow:0 8px 28px rgba(0,0,0,.5);font-size:11px;line-height:1.45;color:#d7dce6;display:none;z-index:6}
+.ai-panel{position:absolute;left:10px;bottom:34px;width:min(290px,calc(100% - 20px));max-height:min(62%,calc(100% - 90px));overflow:auto;pointer-events:auto;padding:0;border-radius:14px;background:rgba(10,14,20,.90);backdrop-filter:blur(6px);border:1px solid rgba(56,189,248,.35);box-shadow:0 8px 28px rgba(0,0,0,.5);font-size:11px;line-height:1.45;color:#d7dce6;display:none;z-index:6}
 .ai-layer.on .ai-panel{display:block}
-.ai-h{display:flex;align-items:center;gap:6px;padding:8px 10px;cursor:pointer;background:linear-gradient(90deg,rgba(56,189,248,.18),transparent);position:sticky;top:0;border-radius:14px 14px 0 0}
+.ai-h{display:flex;white-space:nowrap;align-items:center;gap:6px;padding:8px 10px;cursor:pointer;background:linear-gradient(90deg,rgba(56,189,248,.18),transparent);position:sticky;top:0;border-radius:14px 14px 0 0}
 .ai-h b{font-size:12px;flex:1}.ai-h i{font-style:normal;color:#8b92a5}.ai-t#aiAge,.ai-h .ai-t{font-size:9.5px;color:#8b92a5;border:0;height:auto}
 .ai-hd{padding:6px 10px;font-weight:600;color:#e8ecf2;font-size:11.5px}
 .ai-b{display:inline-block;font-size:9px;font-weight:800;padding:1px 6px;border-radius:99px;letter-spacing:.04em}
@@ -771,6 +771,7 @@ html.tm .page:not(#page-resumen){display:none!important}
 .ai-op{padding:6px 10px;display:flex;gap:4px;align-items:center;flex-wrap:wrap;color:#8b92a5;font-size:10px}
 .ai-op button{pointer-events:auto;font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.15);background:transparent;color:#9aa3b5;cursor:pointer}.ai-op button.on{background:rgba(56,189,248,.18);color:#7dd3fc;border-color:rgba(56,189,248,.5)}
 .ai-dis{padding:2px 10px 10px}
+.ai-layer.nolab .ai-pill,.ai-layer.nolab .ai-tag,.ai-layer.nolab .ai-z b{display:none}
 html.perf .ai-e{transition:none}
 .fs-btn{margin-left:auto;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
 .fs-btn:hover{border-color:var(--accent,#38bdf8)}
@@ -5074,8 +5075,8 @@ function autoHeatHTML(){
 
 // ===== v8.26 ANÁLISIS AUTOMÁTICO PRO (orientativo; se activa con el chip «🧠 Análisis auto») =====
 const AI={layer:null,E:{},raf:0,M:null,box:null,html:"",cache:null,cacheKey:"",cacheAt:0,
-  opts:(function(){const d={fib:true,scen:true,lv:true,collapsed:window.innerWidth<700};try{return Object.assign(d,JSON.parse(localStorage.getItem("ai_opts_v826")||"{}"))}catch(e){return d}})()};
-function aiSave(){try{localStorage.setItem("ai_opts_v826",JSON.stringify(AI.opts))}catch(e){}}
+  opts:(function(){const d={fib:true,scen:true,lv:true,lab:true,collapsed:true};try{return Object.assign(d,JSON.parse(localStorage.getItem("ai_opts_v827")||"{}"))}catch(e){return d}})()};
+function aiSave(){try{localStorage.setItem("ai_opts_v827",JSON.stringify(AI.opts))}catch(e){}}
 function aiPiv(cs){const hi=[],lo=[],n=cs.length;for(let i=Math.max(3,n-220);i<n-3;i++){const c=cs[i];let H=true,L=true;
   for(let k=1;k<=3;k++){if(cs[i-k].h>=c.h||cs[i+k].h>c.h)H=false;if(cs[i-k].l<=c.l||cs[i+k].l<c.l)L=false}
   if(H)hi.push({t:c.t,p:c.h});if(L)lo.push({t:c.t,p:c.l})}return{hi,lo}}
@@ -5186,12 +5187,12 @@ function aiPanel(){
     <div class="ai-sec">Estrategias detectadas</div>`;
     h+=M.setups.length?M.setups.slice(0,5).map(s=>`<div class="ai-st"><div><b>${s.name}</b> <span class="ai-b ${s.side==="LONG"?"g":s.side==="SHORT"?"r":"y"}">${s.side==="NEUTRO"?"VIGILAR":s.side}</span> <span class="ai-b ${s.status==="ACTIVA"?"g":"y"}">${s.status}</span></div><small>${s.why}</small>${s.stop!=null&&s.target!=null?`<small>Entrada ${$f(s.entry)} · SL ${$f(s.stop)} · TP ${$f(s.target)}${s.rr?" · R:R "+s.rr.toFixed(1):""}</small>`:""}</div>`).join(""):`<div class="ai-row" style="color:var(--muted,#8b93a5)">Ninguna estrategia con condiciones claras ahora. Esperar es una posición válida.</div>`;
     h+=`<div class="ai-sec">Niveles clave</div><div class="ai-lv">${M.sup.slice(0,2).map(z=>`<div><span class="r">Oferta ${"●".repeat(Math.min(3,z.n-1||1))}</span><b>${$f(z.mid)}</b><small>${sg(M.px,z.mid)}</small></div>`).join("")}${M.dem.slice(0,2).map(z=>`<div><span class="g">Demanda ${"●".repeat(Math.min(3,z.n-1||1))}</span><b>${$f(z.mid)}</b><small>${sg(M.px,z.mid)}</small></div>`).join("")}${M.kl.map(k=>`<div><span>${k.n}</span><b>${$f(k.p)}</b><small>${sg(M.px,k.p)}</small></div>`).join("")}</div>
-    <div class="ai-op">Mostrar: <button data-ai="fib" class="${AI.opts.fib?"on":""}">Fibonacci</button><button data-ai="scen" class="${AI.opts.scen?"on":""}">Escenarios</button><button data-ai="lv" class="${AI.opts.lv?"on":""}">Niveles</button></div>
+    <div class="ai-op">Mostrar: <button data-ai="fib" class="${AI.opts.fib?"on":""}">Fibonacci</button><button data-ai="scen" class="${AI.opts.scen?"on":""}">Escenarios</button><button data-ai="lv" class="${AI.opts.lv?"on":""}">Niveles</button><button data-ai="lab" class="${AI.opts.lab?"on":""}">Textos</button></div>
     <small class="ai-dis">Lectura automática orientativa basada en pivotes, tendencia y volatilidad. No es una predicción ni consejo financiero.</small>`}
   if(AI.html!==h){AI.html=h;box.innerHTML=h}
   const age=$("aiAge");if(age)age.textContent="hace "+Math.round((Date.now()-M.at)/1000)+" s"}
 function aiDraw(){
-  if(!AI.layer||!candleSeries)return;const on=!!LAYERS.ai;AI.layer.classList.toggle("on",on);if(!on)return;
+  if(!AI.layer||!candleSeries)return;const on=!!LAYERS.ai;AI.layer.classList.toggle("on",on);AI.layer.classList.toggle("nolab",!AI.opts.lab);if(!on)return;
   Object.values(AI.E).forEach(e=>e.classList.remove("on"));const M=AI.M;aiPanel();if(!M)return;
   const H=AI.layer.clientHeight,pw=(()=>{try{return tvChart.priceScale("right").width()}catch(e){return 60}})(),W=Math.max(0,AI.layer.clientWidth-pw);
   const Y=p=>{const y=candleSeries.priceToCoordinate(p);return(y==null||!Number.isFinite(y))?null:y},ts=tvChart.timeScale(),X=t=>{try{const x=ts.timeToCoordinate(Math.floor(t/1000));return(x==null||!Number.isFinite(x))?null:x}catch(e){return null}};
@@ -5251,7 +5252,7 @@ setInterval(()=>{try{
 })();
 
 // ===== v8.15 HORARIO Y SESIÓN (historial embebido, por hora UTC) =====
-const HR_DATA=[[154, 128], [179, 144], [141, 120], [128, 107], [117, 86], [33, 24], [15, 11], [10, 7], [0, 0], [0, 0], [0, 0], [14, 13], [86, 73], [143, 111], [170, 138], [165, 145], [158, 128], [142, 108], [117, 93], [127, 98], [156, 130], [190, 158], [173, 131], [151, 113]],HR_TOT=2569,HR_HITS=2066,HR_SRC="9–29 nov 2026";
+const HR_DATA=[[163, 137], [186, 151], [148, 123], [132, 109], [122, 91], [33, 24], [15, 11], [10, 7], [0, 0], [0, 0], [0, 0], [14, 13], [86, 73], [143, 111], [178, 145], [179, 156], [164, 131], [146, 112], [124, 100], [129, 100], [164, 134], [198, 165], [179, 136], [158, 118]],HR_TOT=2671,HR_HITS=2147,HR_SRC="9 nov–2 dic 2026";
 function hrClass(h){const [n,k]=HR_DATA[h],g=HR_HITS/HR_TOT,sm=(k+20*g)/(n+20);
   if(n<25)return{c:"na",t:"Pocos datos",e:"❔",r:n?Math.round(k/n*100):null,n};
   if(sm>=g+0.03)return{c:"good",t:"Suele ir bien",e:"✅",r:Math.round(k/n*100),n};
